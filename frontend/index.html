@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QALQAN · Network Defense Intelligence</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand" id="brand"><svg viewBox="0 0 40 44" fill="none" aria-hidden="true">
+ <path d="M20 2 37 8v12q0 13-17 22Q3 33 3 20V8Z" fill="#133b39" stroke="#54e4c0" stroke-width="2.4" stroke-linejoin="round"/>
+ <path d="M26 25a8 8 0 1 1 .2-.3M22 21l8 9" stroke="#72f5d4" stroke-width="3.2" stroke-linecap="round"/></svg>QALQAN</div>
+ <nav><button class="active" id="overview"></button><button id="journal"></button><button id="method"></button></nav>
+ <div class="actions"><div class="lang"><button id="ru">RU</button><button id="kk">ҚАЗ</button></div><button id="reportBtn"></button></div>
+</div></header>
+<main class="wrap">
+ <div class="row title"><div class="tags"><h1 id="title"></h1><span class="pill" id="demo"></span></div>
+ <div class="status"><i class="pulse" id="led"></i><span id="updated" aria-live="off">…</span><button id="refresh" class="square"></button></div></div>
+ <section class="stats" id="stats"></section>
+ <section class="panel" id="executive" style="margin:16px 0" aria-live="polite"></section>
+ <div id="signals" class="row" hidden><span id="signalInfo" role="status"></span><button id="signalLog" class="plain list-actions"></button></div>
+ <div id="notice" role="status"></div>
+ <div class="layout">
+  <section class="panel map" id="map">
+   <div class="row"><h2 id="mapTitle"></h2><button class="square" id="expand"></button></div>
+   <div id="stage"><svg id="graph" role="group"></svg></div>
+   <div class="row bottom"><div id="legend" class="legend"></div><button class="plain list-actions" id="inventory"></button></div>
+  </section>
+  <section class="panel" id="plan">
+   <div class="row"><h2 id="advice"></h2><button id="reset" class="plain list-actions"></button></div>
+   <div><div id="target"></div><p id="why"></p></div>
+   <div id="latency" hidden></div>
+   <button id="planReview" type="button" hidden aria-haspopup="dialog"></button>
+   <div id="compare"></div>
+   <div id="controls"><button id="apply"></button><button id="new"></button></div>
+  </section>
+ </div>
+ <div class="layout">
+  <section class="panel"><div class="row"><h2 id="pathTitle"></h2><span id="metric" class="muted"></span></div><div id="paths"></div></section>
+  <section class="panel"><div class="row"><h2 id="historyTitle"></h2><button class="plain list-actions" id="showAll"></button></div><div id="history"></div></section>
+ </div>
+ <footer><span id="source"></span><span>QALQAN 3.0 · Network Defense Intelligence</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle">
+ <div class="row"><h2 id="modalTitle"></h2><button class="square" id="close"></button></div>
+ <div id="body"></div>
+</dialog>
+
+<script src="/static/js/translations.js"></script>
+<script src="/static/js/graph.js"></script>
+<script src="/static/js/signals.js"></script>
+<script src="/static/js/plans.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

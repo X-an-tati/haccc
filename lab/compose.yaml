@@ -1,0 +1,39 @@
+name: qalqan-lab
+x-node: &node
+  image: python:3.13-slim
+  network_mode: none
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes:
+    - ./inventory:/signals
+  entrypoint:
+    - python
+    - -B
+    - -u
+    - -c
+    - |
+      import json, os, pathlib, time
+      node = os.environ["NODE"]
+      file = pathlib.Path("/signals") / (node + ".json")
+      while True:
+          temp = file.with_suffix(".tmp")
+          temp.write_text(json.dumps(dict(demo=True, node=node, ts=time.time())), encoding="utf-8")
+          temp.replace(file)
+          time.sleep(3)
+services:
+  station:
+    <<: *node
+    environment: {NODE: A}
+  web:
+    <<: *node
+    environment: {NODE: B}
+  files:
+    <<: *node
+    environment: {NODE: C}
+  app:
+    <<: *node
+    environment: {NODE: D}
+  storage:
+    <<: *node
+    environment: {NODE: E}

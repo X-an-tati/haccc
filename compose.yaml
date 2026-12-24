@@ -1,0 +1,14 @@
+name: qalqan
+services:
+  dashboard:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./qalqan_data:/app/qalqan_data
+      - ./lab/inventory:/app/lab/inventory:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; import json; assert json.load(urlopen('http://127.0.0.1:8000/health',timeout=2))['status']=='ok'"]
+      interval: 10s
+      timeout: 4s
+      retries: 3

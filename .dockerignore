@@ -1,0 +1,17 @@
+*
+!Dockerfile
+!requirements.txt
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+!tests/
+!tests/**
+!lab/
+!lab/scenarios/
+!lab/scenarios/demo.json
+!qalqan.py
+!qalqan_check.py
+**/__pycache__
+**/*.pyc
+lab/inventory/

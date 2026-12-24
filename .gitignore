@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+qalqan_data/
+lab/inventory/*.json
+lab/inventory/*.tmp
+QALQAN_setup.py
+QALQAN_sources.html
+
+QALQAN_21_setup.py
+QALQAN_21_sources.html
